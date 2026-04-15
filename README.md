@@ -360,6 +360,25 @@ Models are ~1-2 GB and download on first use. Subsequent runs use cached models 
 - For documents, use `--engine easyocr`
 - Ensure image is clear and well-lit
 
+### Git Push Fails with 403 (PAT Authentication)
+If `git push` returns `remote: Permission to <owner>/<repo>.git denied`:
+
+1. Verify you are pushing to a repository you can write to:
+   ```bash
+   git remote -v
+   ```
+2. Use a GitHub Personal Access Token (PAT) with the correct scope:
+   - Classic PAT: `repo`
+   - Fine-grained PAT: repository access with **Contents: Read and write**
+3. Re-authenticate and push again:
+   ```bash
+   git push -u origin main
+   ```
+4. If it still fails, confirm:
+   - the repository owner granted you write access
+   - the PAT is not expired/revoked
+   - you are signed into the correct GitHub account
+
 ---
 
 ## 📝 License
