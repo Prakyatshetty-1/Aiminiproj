@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR Text Extractor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <h1>OCR Text Extractor</h1>
+      <p class="subtitle">Extract text from images using EasyOCR &amp; TrOCR — no API key needed</p>
+    </header>
+
+    <!-- Upload Area -->
+    <div class="card">
+      <div class="upload-zone" id="dropZone">
+        <div class="upload-icon">&#128247;</div>
+        <p>Drag &amp; drop an image here or <label for="fileInput" class="browse-link">browse</label></p>
+        <p class="hint">Supports JPG, PNG, BMP, TIFF, WEBP</p>
+        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.tiff,.webp" hidden />
+      </div>
+
+      <!-- Preview -->
+      <div class="preview-wrapper hidden" id="previewWrapper">
+        <img id="previewImg" alt="Preview" />
+        <button class="btn-clear" id="clearBtn" title="Remove image">&times;</button>
+      </div>
+    </div>
+
+    <!-- Options -->
+    <div class="card options">
+      <div class="option-group">
+        <label for="engineSelect">Engine</label>
+        <select id="engineSelect">
+          <option value="easyocr" selected>EasyOCR (recommended)</option>
+          <option value="trocr">TrOCR (Transformer)</option>
+        </select>
+      </div>
+
+      <div class="option-group hidden" id="modeGroup">
+        <label for="modeSelect">TrOCR Mode</label>
+        <select id="modeSelect">
+          <option value="printed" selected>Printed</option>
+          <option value="handwritten">Handwritten</option>
+          <option value="large">Large (higher accuracy)</option>
+        </select>
+      </div>
+
+      <button class="btn-extract" id="extractBtn" disabled>
+        <span class="btn-text">Extract Text</span>
+        <span class="spinner hidden" id="spinner"></span>
+      </button>
+    </div>
+
+    <!-- Result -->
+    <div class="card result-card hidden" id="resultCard">
+      <div class="result-header">
+        <h2>Extracted Text</h2>
+        <button class="btn-copy" id="copyBtn" title="Copy to clipboard">&#128203; Copy</button>
+      </div>
+      <pre id="resultText"></pre>
+    </div>
+
+    <!-- Error -->
+    <div class="error-banner hidden" id="errorBanner">
+      <span id="errorMsg"></span>
+      <button class="btn-dismiss" id="dismissError">&times;</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

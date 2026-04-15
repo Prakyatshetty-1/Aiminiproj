@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+The image processor of type `ViTImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. 
+
+Image : test.png
+Mode  : printed
+Loading model  : microsoft/trocr-base-printed
+First run downloads ~1-2 GB — cached locally for future use.
+Loading weights:   0%|          | 0/478 [00:00<?, ?it/s]Loading weights:  89%|████████▊ | 424/478 [00:00<00:00, 4234.50it/s]Loading weights: 100%|██████████| 478/478 [00:00<00:00, 3992.74it/s]
+[1mVisionEncoderDecoderModel LOAD REPORT[0m from: microsoft/trocr-base-printed
+Key                         | Status  | 
+----------------------------+---------+-
+encoder.pooler.dense.bias   | MISSING | 
+encoder.pooler.dense.weight | MISSING | 
+
+[3mNotes:
+- MISSING[3m	:those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.[0m
+Model ready on : CUDA
+
+Processing 1 line(s)…
+
+============================================================
+EXTRACTED TEXT
+============================================================
+LOTMENT RECEIPT
+============================================================
+
+Saved to: test_extracted.txt
